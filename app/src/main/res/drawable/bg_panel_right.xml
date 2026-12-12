@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EPG 面板背景：右缘直角，左缘圆角 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/bg_panel" />
+    <corners android:topLeftRadius="18dp" android:bottomLeftRadius="18dp" />
+</shape>

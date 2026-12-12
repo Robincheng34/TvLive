@@ -1,0 +1,40 @@
+# ============ 签名凭据（最高优先级，绝不能入库/外发）============
+*.jks
+*.keystore
+**/*.jks
+**/*.keystore
+
+# ============ 本机环境配置 ============
+local.properties
+
+# ============ .gradle 构建缓存 ============
+.gradle/
+**/.gradle/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ============ IDE ============
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# ============ 系统与临时文件 ============
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+/test-results/
+*.apk
+
+# ============ 验证/会话临时产物（永不入库）============
+.test/
+**/.test/
+# Git Bash 路径转换误建的垃圾目录
+%SystemDrive%/
+
+# 说明：gradle.properties 只保留非敏感构建配置（JVM 参数等），
+# 明文签名口令已移至用户级 ~/.gradle/gradle.properties 或 CI 环境变量。

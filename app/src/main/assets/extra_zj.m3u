@@ -1,0 +1,14 @@
+#EXTM3U
+# 浙江本地补充源（2026-12-08 实测可用，用于补齐公共聚合源缺失的省内频道）
+# 1) 浙江广电「蓝媒/中国蓝TV」CDN：l.cztv.com 的 channelNNN 编号为省级频道
+# 2) 绍兴广电官方 HLS：live.shaoxing.com.cn sxtv1=新闻综合 sxtv2=公共 sxtv3=文化影视
+#EXTINF:-1 tvg-id="浙江民生休闲" tvg-name="浙江民生休闲" group-title="☘️浙江频道",浙江民生休闲
+http://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8
+#EXTINF:-1 tvg-id="浙江民生休闲" tvg-name="浙江民生休闲" group-title="☘️浙江频道",浙江民生休闲
+http://ali-m-l.cztv.com/channels/lantian/channel006/720p.m3u8
+#EXTINF:-1 tvg-id="绍兴新闻综合" tvg-name="绍兴新闻综合" group-title="☘️浙江频道",绍兴新闻综合
+http://live.shaoxing.com.cn/video/s10001-sxtv1/index.m3u8
+#EXTINF:-1 tvg-id="绍兴文化影院" tvg-name="绍兴文化影院" group-title="☘️浙江频道",绍兴文化影院
+http://live.shaoxing.com.cn/video/s10001-sxtv3/index.m3u8
+#EXTINF:-1 tvg-id="绍兴公共" tvg-name="绍兴公共" group-title="☘️浙江频道",绍兴公共
+http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8

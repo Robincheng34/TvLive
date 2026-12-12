@@ -1,0 +1,43 @@
+<resources>
+    <style name="Theme.TvLive" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/bg_black</item>
+        <item name="android:colorBackground">@color/bg_black</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <!-- 遥控器模式：去掉触摸高亮，焦点由自定义 drawable 控制 -->
+        <item name="android:colorControlActivated">@color/accent</item>
+    </style>
+
+    <!-- 面板标题 -->
+    <style name="PanelTitle">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <!-- 设置页按钮 -->
+    <style name="SettingButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/bg_setting_button</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+
+    <style name="SectionTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+</resources>

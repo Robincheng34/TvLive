@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">轻映TV</string>
+    <string name="loading_sources">正在加载直播源…</string>
+    <string name="no_channels">未找到任何频道\n请到设置中添加直播源</string>
+    <string name="exit_hint">再按一次返回键退出</string>
+    <string name="panel_hint">↑↓ 选台   ←→ 分组   OK 播放   长按OK 收藏   信息 EPG   菜单 设置</string>
+    <string name="epg_hint">↑↓ 浏览节目 | OK 预约提醒 | 返回 关闭</string>
+    <string name="epg_loading">节目单加载中…</string>
+    <string name="epg_no_data">该频道暂无节目单</string>
+    <string name="favorite_group">★ 我的收藏</string>
+    <string name="live_now">正在直播</string>
+    <string name="no_epg">暂无节目单信息</string>
+</resources>

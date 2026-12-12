@@ -1,0 +1,42 @@
+[
+  {
+    "name": "聚合·地方台（zbds）",
+    "url": "https://live.zbds.top/tv/iptv4.m3u",
+    "note": "地方台最全：余杭/萧山等市县级频道主来源（实测存活 94%）"
+  },
+  {
+    "name": "聚合·多线路主力（Guovin iptv-api）",
+    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+    "note": "多线路主力源（含杭州综合等市级台）；死链由启动实测自动剔除"
+  },
+  {
+    "name": "聚合·udpxy网关（kakaxi txt）",
+    "url": "https://gh-proxy.com/raw.githubusercontent.com/kakaxi-1/IPTV/main/iptv.txt",
+    "note": "公网 udpxy 组播网关：华数系列 + 多网关央视/卫视（每 20 分钟自动轮换，实测存活 90%）"
+  },
+  {
+    "name": "聚合·直连可用（vbskycn jsDelivr）",
+    "url": "https://cdn.jsdelivr.net/gh/vbskycn/iptv@master/tv/iptv4.m3u",
+    "note": "直连可用（实测存活 94%）"
+  },
+  {
+    "name": "聚合·补充（aptv）",
+    "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/iptv.m3u",
+    "note": "补充源（历年春晚专题为主）"
+  },
+  {
+    "name": "本地·浙江补充（实测）",
+    "url": "asset://extra_zj.m3u",
+    "note": "补齐公共源缺失的省内频道：浙江民生休闲（蓝媒CDN）+ 绍兴新闻综合/文化影院/公共（绍兴广电官方）"
+  },
+  {
+    "name": "EPG 节目单（中国）",
+    "url": "",
+    "note": "epg:https://epg.pw/xmltv/epg_CN.xml"
+  },
+  {
+    "name": "EPG 节目单（备用）",
+    "url": "",
+    "note": "epg:https://live.fanmingming.cn/e.xml"
+  }
+]

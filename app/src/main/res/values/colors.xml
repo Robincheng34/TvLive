@@ -1,0 +1,19 @@
+<resources>
+    <!-- 主色调：深空黑 + 青蓝点缀（TV 深色主题） -->
+    <color name="bg_black">#FF0A0C10</color>
+    <color name="bg_panel">#E6141820</color>
+    <color name="bg_osd">#CC1A2030</color>
+    <color name="accent">#FF35C4DC</color>
+    <color name="accent_deep">#FF187A8F</color>
+    <color name="text_primary">#FFF2F5F7</color>
+    <color name="text_secondary">#FFA8B2BC</color>
+    <color name="text_dim">#FF5E6B78</color>
+    <color name="focus_stroke">#FF4FD6EC</color>
+    <color name="item_focus_bg">#FF2A3B4A</color>
+    <color name="divider">#FF2A313C</color>
+    <color name="live_green">#FF43C463</color>
+    <color name="warn_orange">#FFEDA83C</color>
+    <color name="past_gray">#FF6B7480</color>
+    <color name="error_red">#FFEF6A6A</color>
+    <color name="star_gold">#FFF7C948</color>
+</resources>

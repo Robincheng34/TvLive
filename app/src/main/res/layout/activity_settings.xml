@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_black">
+
+    <ScrollView
+        android:id="@+id/settings_scroll"
+        android:layout_width="720dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_horizontal"
+        android:clipToPadding="false"
+        android:paddingBottom="40dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="@string/app_name"
+                android:textColor="@color/text_primary"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="电视直播 · 设置"
+                android:textColor="@color/text_dim"
+                android:textSize="13sp" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="直播源" />
+            <TextView
+                android:id="@+id/tv_source_stat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:layout_marginBottom="12dp" />
+            <Button
+                android:id="@+id/btn_add_url"
+                style="@style/SettingButton"
+                android:text="添加订阅地址（m3u）" />
+            <Button
+                android:id="@+id/btn_import_file"
+                style="@style/SettingButton"
+                android:text="从 U 盘 / 本地导入源文件" />
+            <Button
+                android:id="@+id/btn_builtin_toggle"
+                style="@style/SettingButton"
+                android:text="内置候选源：开启" />
+            <Button
+                android:id="@+id/btn_refresh_sources"
+                style="@style/SettingButton"
+                android:text="重新拉取直播源" />
+            <Button
+                android:id="@+id/btn_clear_subs"
+                style="@style/SettingButton"
+                android:text="清空全部订阅" />
+            <Button
+                android:id="@+id/btn_https_only_toggle"
+                style="@style/SettingButton"
+                android:text="仅允许 HTTPS 源：关闭" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="节目单 EPG" />
+            <Button
+                android:id="@+id/btn_epg_toggle"
+                style="@style/SettingButton"
+                android:text="电子节目单：开启" />
+            <Button
+                android:id="@+id/btn_refresh_epg"
+                style="@style/SettingButton"
+                android:text="重新拉取节目单" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="播放" />
+            <Button
+                android:id="@+id/btn_failover_toggle"
+                style="@style/SettingButton"
+                android:text="播放失败自动换线路：开启" />
+            <Button
+                android:id="@+id/btn_background_toggle"
+                style="@style/SettingButton"
+                android:text="退到后台继续播放：关闭" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="提醒" />
+            <Button
+                android:id="@+id/btn_clear_reminders"
+                style="@style/SettingButton"
+                android:text="清空全部节目提醒" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="关于" />
+            <TextView
+                android:id="@+id/tv_about"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

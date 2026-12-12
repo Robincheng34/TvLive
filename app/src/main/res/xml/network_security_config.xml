@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+      轻映TV 明文流量策略（知情接受的风险，非疏漏）：
+      - 内置源已全量 HTTPS；但用户订阅 / U 盘导入的直播源大量为 HTTP
+        （udpxy 组播网关、部分聚合源），且域名由用户任意指定、不可枚举，
+        无法用白名单精确放行，故 base-config 放行明文以保核心功能。
+      - 风险：明文源理论上可被窃听 / 篡改；设置页在添加 http 源时会二次提示。
+      - 若未来生态全面 HTTPS，可收紧为 cleartextTrafficPermitted="false"
+        并仅为可信域单独配置 <domain-config>。
+    -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
