@@ -111,6 +111,7 @@ class MainActivity : AppCompatActivity(), PlayerManager.Listener {
     private var switchJob: Job? = null
     private var longPressFired = false
     private var panelCenterDownAt = 0L   // 面板内 OK 按下时刻，用于区分短按/长按
+    private var epgLongPressRunnable: Runnable? = null  // 播放页 OK 长按呼出 EPG 的定时器
     // 菜单键唤出兜底：部分品牌遥控器 KEYCODE_MENU 只上报 ACTION_UP（DOWN 被系统 consume 掉），
     // 用这个标志保证一次完整的 DOWN+UP 只唤出一次，不会重复打开面板。
     private var menuDownHandled = false
@@ -864,11 +865,25 @@ class MainActivity : AppCompatActivity(), PlayerManager.Listener {
                     if (panel == Panel.NONE) { switchLine(+1); return true }
                 }
                 KeyEvent.KEYCODE_DPAD_CENTER -> {
-                    // 长按检测：repeatCount 达到 3 触发 EPG
-                    if (panel == Panel.NONE && event.repeatCount == 2 && !longPressFired) {
-                        longPressFired = true
-                        openEpgPanel()
-                        return true
+                    if (panel == Panel.NONE && !longPressFired) {
+                        when {
+                            // 主方案：按住时长检测——按下即挂定时器，按住到点自动开 EPG。
+                            // 不依赖 repeatCount（部分品牌 repeat 起始值不同/间隔长/干脆不产生 repeat）。
+                            event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 -> {
+                                // 新的一次按下：重置上次状态（防上次 UP 丢失导致 longPressFired 卡住）
+                                longPressFired = false
+                                scheduleEpgLongPress()
+                                return true
+                            }
+                            // 备用方案：系统有 repeat 时快速触发（不必等满定时器）；
+                            // longPressFired 保证与定时器二选一、只开一次。
+                            event.action == KeyEvent.ACTION_DOWN && event.repeatCount >= 2 -> {
+                                cancelEpgLongPress()
+                                longPressFired = true
+                                openEpgPanel()
+                                return true
+                            }
+                        }
                     }
                 }
                 KeyEvent.KEYCODE_BACK -> {
@@ -905,6 +920,7 @@ class MainActivity : AppCompatActivity(), PlayerManager.Listener {
         }
 
         if (event.action == KeyEvent.ACTION_UP && event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER) {
+            cancelEpgLongPress() // 抬起即撤定时器：短按不误触 EPG
             val consumed = longPressFired
             longPressFired = false
             if (consumed) return true // 长按已消费（EPG），短按不再触发
@@ -921,6 +937,22 @@ class MainActivity : AppCompatActivity(), PlayerManager.Listener {
         }
 
         return super.dispatchKeyEvent(event)
+    }
+
+    /** 播放页 OK 长按定时器：按住 OK_LONG_PRESS_MS 后呼出 EPG（根治 repeatCount 精确匹配的品牌差异） */
+    private fun scheduleEpgLongPress() {
+        cancelEpgLongPress()
+        epgLongPressRunnable = Runnable {
+            if (!longPressFired && panel == Panel.NONE) {
+                longPressFired = true
+                openEpgPanel()
+            }
+        }.also { mainHandler.postDelayed(it, OK_LONG_PRESS_MS) }
+    }
+
+    private fun cancelEpgLongPress() {
+        epgLongPressRunnable?.let { mainHandler.removeCallbacks(it) }
+        epgLongPressRunnable = null
     }
 
     private val KEY_DIGITS = intArrayOf(
@@ -1083,6 +1115,7 @@ class MainActivity : AppCompatActivity(), PlayerManager.Listener {
 
     private fun openEpgPanel() {
         val ch = currentChannel ?: return
+        Log.d("TvLive", "openEpgPanel: ${ch.name}")
         panel = Panel.EPG
         applyPanelWidths()
         binding.epgPanel.visibility = View.VISIBLE
@@ -1369,6 +1402,7 @@ class MainActivity : AppCompatActivity(), PlayerManager.Listener {
         numberCommitRunnable?.let { mainHandler.removeCallbacks(it) }
         exitResetRunnable?.let { mainHandler.removeCallbacks(it) }
         cancelStallWatchdog()
+        cancelEpgLongPress() // 撤销可能残留的长按定时器，避免 Activity 销毁后回调
         unregisterNetworkWatcher()
         LiveMetrics.dump()   // 会话结束输出指标汇总（adb logcat -s LIVE_METRIC 可抓）
         if (::player.isInitialized) player.release()
@@ -1433,6 +1467,7 @@ class MainActivity : AppCompatActivity(), PlayerManager.Listener {
     }
 
     companion object {
+        const val OK_LONG_PRESS_MS = 500L         // 播放页 OK 长按呼出 EPG 的时长阈值（不依赖 repeat 计数）
         const val PROBE_BOOT_DELAY_MS = 2_000L   // 首播起稳后再后台探测，不与首帧抢带宽
         const val PROBE_CONCURRENCY = 12          // 后台探测并发（统一口径，低配盒子友好）
         const val PROBE_NORMAL_LINES = 8          // 普通频道每条最多探测线路数（浙江全线路不受限）

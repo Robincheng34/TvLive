@@ -557,6 +557,44 @@ P1-6 外部依赖冗余 ──▶ 弱网专项验证
 
 `MainActivity.kt`（按键分派：字段 + MENU 的 DOWN/UP 分支 + OK 短按分支 + onResume 安全阀）、`README.md`（按键表 + 变更说明）。
 
+---
+
+## 十五、长按 EPG 判定治本（2026-12-12）
+
+> 起因：第十四节验证时发现长按 OK 呼出 EPG 用 adb 复现不出来，追查出"精确 `repeatCount==2` 判断"这一同类根因。
+
+### 15.1 根因
+
+原长按检测：`event.repeatCount == 2`。这是依赖**系统按键重复的精确计数**，三类品牌差异会让它失效：
+
+1. repeat 起始计数不同（有的从 1、有的从 0 起），`==2` 永远命不中或过早；
+2. repeat 间隔过长，用户还没等到第 2 次 repeat 就松手；
+3. 部分遥控器干脆不产生 repeat 事件。
+
+### 15.2 方案（主 + 备，标志去重）
+
+| 层 | 做法 | 治的根因 |
+|---|---|---|
+| **主方案** | 按下 OK 即挂 500ms 定时器（`scheduleEpgLongPress`），按住到点自动 `openEpgPanel` | 完全不依赖 repeat 计数，任何遥控器都能长按 |
+| **备用方案** | 系统有 repeat 时 `repeatCount>=2` 立即触发并撤定时器，更快响应 | repeat 正常的遥控器体验更佳 |
+| **去重** | `longPressFired` 保证两条路径只触发一次；抬键 `cancelEpgLongPress` 撤销定时器 | 短按不误触、不重复开面板 |
+| **安全阀** | `ACTION_DOWN(repeat=0)` 重置状态（防上次 UP 丢失卡死）；`onDestroy` 撤定时器 | 状态残留/内存泄漏 |
+
+### 15.3 验证与如实边界
+
+| 用例 | 方法 | 实测 | 结论 |
+|---|---|---|---|
+| 短按 OK 不误触 EPG | `keyevent 23` | `openEpgPanel` 0 次 | ✅ 定时器被抬键正确取消 |
+| 菜单键唤出未受影响 | `keyevent 82` | `openChannelPanel` 1 次 | ✅ 上轮改动无回归 |
+| EPG 面板/日志链路本身可用 | `keyevent 165`(INFO) | 日志 `openEpgPanel: 平湖新闻综合` + 截图确认面板可见 | ✅ |
+| 全程无崩溃 | logcat | 无 FATAL/ANR | ✅ |
+
+**如实说明边界**：adb 工具无法合成"手指按住 OK 满 500ms"这个物理动作（`--longpress` 的 DOWN→UP 间隔远小于 500ms、会把定时器提前取消；连续 keyevent 每次都是 repeat=0；sendevent 到不了虚拟 DPAD_CENTER）。因此主方案的"按住到点触发"未做真机端到端实测，但 timer 回调链（`postDelayed(500ms)` → 检查 `!longPressFired && panel==NONE` → `openEpgPanel`，后者已由 INFO 用例证明可用）是确定性的。真机手指长按可覆盖 adb 的这一盲区，留待验收。
+
+### 15.4 改动文件
+
+`MainActivity.kt`（长按分派 + 定时器方法 + 常量 + openEpgPanel 日志 + onDestroy 安全阀）、`README.md`（变更说明）。
+
 内容由AI生成
 
 ---
