@@ -156,6 +156,19 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        binding.btnBootToggle.setOnClickListener {
+            lifecycleScope.launch {
+                val next = !prefs.bootStart.first()
+                prefs.setBootStart(next)
+                updateToggles()
+                Toast.makeText(
+                    this@SettingsActivity,
+                    if (next) "已开启开机自启；部分品牌需再到系统「自启动管理」中允许本应用" else "已关闭开机自启",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        }
+
         binding.btnHttpsOnlyToggle.setOnClickListener {
             lifecycleScope.launch {
                 val next = !prefs.httpsOnly.first()
@@ -193,11 +206,13 @@ class SettingsActivity : AppCompatActivity() {
             val failover = prefs.failoverEnabled.first()
             val background = prefs.backgroundPlay.first()
             val httpsOnly = prefs.httpsOnly.first()
+            val bootStart = prefs.bootStart.first()
             binding.btnBuiltinToggle.text = "内置候选源：${if (builtin) "开启" else "关闭"}"
             binding.btnEpgToggle.text = "电子节目单：${if (epg) "开启" else "关闭"}"
             binding.btnFailoverToggle.text = "播放失败自动换线路：${if (failover) "开启" else "关闭"}"
             binding.btnBackgroundToggle.text = "退到后台继续播放：${if (background) "开启" else "关闭"}"
             binding.btnHttpsOnlyToggle.text = "仅允许 HTTPS 源：${if (httpsOnly) "开启" else "关闭"}"
+            binding.btnBootToggle.text = "开机自启动：${if (bootStart) "开启" else "关闭"}"
         }
     }
 

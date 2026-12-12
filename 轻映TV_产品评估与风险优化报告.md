@@ -595,6 +595,49 @@ P1-6 外部依赖冗余 ──▶ 弱网专项验证
 
 `MainActivity.kt`（长按分派 + 定时器方法 + 常量 + openEpgPanel 日志 + onDestroy 安全阀）、`README.md`（变更说明）。
 
+---
+
+## 十六、开机自启 + 台标补全确认（2026-12-12）
+
+### 16.1 台标自动补全——已确认完整，无需改动
+
+核查发现此项在 P1-6 已完成（README 早标记为 `[x]`）：源数据层"本地 asset → m3u 自带 → 主库 `logoFallbackUrl` 补全"，加载层"主库失败切备用库 `logoAltUrl`（不同域名/CDN）"，构成主库+备用库双源闭环。本次复核确认完好，未重复造轮子。
+
+### 16.2 开机自启——本次实现
+
+**三层设计（治本 + 主备）**：
+
+| 层 | 做法 |
+|---|---|
+| 开关 | 设置页「开机自启动」，默认关，DataStore `boot_start` 持久化；尊重用户选择，不强制自启 |
+| 主方案 | `BootReceiver` 收 `BOOT_COMPLETED`/`LOCKED_BOOT_COMPLETED` → 开关开则直接拉起 MainActivity |
+| 备用方案 | Android 12+ 后台启动 Activity 受限时：能拉则拉、被拒/受限则发高优先级通知引导点开，保证"开机能方便回到应用"不落空 |
+| 品牌兜底 | 开关 Toast 明确提示"部分品牌需再到系统自启动管理中允许本应用"——承认系统白名单这一外部依赖，不假装能绕过 |
+
+**新增**：`receiver/BootReceiver.kt`、`RECEIVE_BOOT_COMPLETED` 权限 + receiver 声明、`boot_start` 开关 + 设置页按钮。
+
+### 16.3 验证（真机 30bda5f1，受控 + 静态）
+
+| 项 | 方法 | 结果 |
+|---|---|---|
+| receiver 注册 | `dumpsys package` | ✅ `.boot.BootReceiver` 已注册 |
+| 权限授予 | `dumpsys package` | ✅ `RECEIVE_BOOT_COMPLETED granted=true` |
+| 开关切换 | UI 点击 | ✅ 「关闭」→「开启」|
+| 开关持久化 | 重启 app 再进设置页 | ✅ 仍显示「开启」|
+| APK 声明正确 | `aapt dump xmltree` | ✅ receiver/权限/intent-filter 齐全 |
+| 类名未混淆 | mapping.txt | ✅ BootReceiver/MainActivity 保名 |
+| 双构建 | assembleDebug/Release | ✅ 均通过 |
+
+**未完成的验证（如实标注 + 原因）**：
+
+- **真机开机自拉起**：`adb reboot` 后设备网络 adb 变为 `offline`（重启后调试授权失效，需人工在设备上点"允许 adb 调试"），无法连入检查 app 是否被拉起。`BOOT_COMPLETED` 又是受保护广播，shell 无权模拟发送（实测 `SecurityException`）。因此端到端"开机自动拉起"这一步未能在本次完成，需设备恢复 adb 授权后，开启开关→重启→观察 app 是否自启来收口。
+
+**过程中的自我纠错**：测试期间反复 `am broadcast BOOT_COMPLETED` + `force-stop` 曾把包弄进"resolve-activity 找不到"的异常状态，我一度怀疑是代码回归。经 aapt 验证 APK Manifest 完整、类名未混淆，最终用 `uninstall` + 全新安装重置组件状态后恢复正常——确认是设备侧状态脏，非代码问题。此教训再次印证"先实测定位、不凭现象下结论"。
+
+### 16.4 改动文件
+
+新增 `boot/BootReceiver.kt`；改 `AndroidManifest.xml`、`PrefsRepository.kt`、`SettingsActivity.kt`、`activity_settings.xml`、`README.md`、本报告。
+
 内容由AI生成
 
 ---

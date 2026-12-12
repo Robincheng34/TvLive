@@ -28,6 +28,7 @@ class PrefsRepository(private val context: Context) {
         val FAILOVER_ENABLED = booleanPreferencesKey("failover_enabled")
         val BACKGROUND_PLAY = booleanPreferencesKey("background_play")  // 退到后台是否继续播放（默认关，TV 省资源）
         val HTTPS_ONLY = booleanPreferencesKey("https_only")             // 仅加载 https/asset 源与线路（默认关，保功能）
+        val BOOT_START = booleanPreferencesKey("boot_start")             // 开机自启（默认关，尊重用户选择）
     }
 
     // ---- 订阅源 ----
@@ -78,8 +79,10 @@ class PrefsRepository(private val context: Context) {
     val failoverEnabled: Flow<Boolean> = context.dataStore.data.map { it[Keys.FAILOVER_ENABLED] ?: true }
     val backgroundPlay: Flow<Boolean> = context.dataStore.data.map { it[Keys.BACKGROUND_PLAY] ?: false }
     val httpsOnly: Flow<Boolean> = context.dataStore.data.map { it[Keys.HTTPS_ONLY] ?: false }
+    val bootStart: Flow<Boolean> = context.dataStore.data.map { it[Keys.BOOT_START] ?: false }
 
     suspend fun setBuiltinEnabled(v: Boolean) = context.dataStore.edit { it[Keys.BUILTIN_ENABLED] = v }
+    suspend fun setBootStart(v: Boolean) = context.dataStore.edit { it[Keys.BOOT_START] = v }
     suspend fun setEpgEnabled(v: Boolean) = context.dataStore.edit { it[Keys.EPG_ENABLED] = v }
     suspend fun setFailoverEnabled(v: Boolean) = context.dataStore.edit { it[Keys.FAILOVER_ENABLED] = v }
     suspend fun setBackgroundPlay(v: Boolean) = context.dataStore.edit { it[Keys.BACKGROUND_PLAY] = v }

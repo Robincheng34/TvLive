@@ -93,6 +93,10 @@
                 android:id="@+id/btn_background_toggle"
                 style="@style/SettingButton"
                 android:text="退到后台继续播放：关闭" />
+            <Button
+                android:id="@+id/btn_boot_toggle"
+                style="@style/SettingButton"
+                android:text="开机自启动：关闭" />
 
             <TextView
                 style="@style/SectionTitle"
